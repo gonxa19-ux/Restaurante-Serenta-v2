@@ -3,7 +3,7 @@
 Menu digital do Restaurante Serenata (set menu de domingo a sábado, 6 línguas, ecrã de entrada).
 Funciona offline e instala-se como app, em ecrã inteiro.
 
-Versão 1.0.3 · Made by Gonçalo Esperança
+Versão 1.4.1 · Made by GE
 
 ## Pôr online com GitHub Pages
 1. No GitHub, crie um repositório novo (por exemplo `serenata-menu`) e envie todos os ficheiros desta pasta para a raiz.
