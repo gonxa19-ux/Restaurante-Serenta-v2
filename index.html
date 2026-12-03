@@ -19,7 +19,17 @@
 html,body{overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
-.made{margin:14px auto 0;font-size:.78rem;font-weight:300;letter-spacing:.04em;color:var(--ink-soft);opacity:.8}</style>
+.made{margin:14px auto 0;font-size:.78rem;font-weight:300;letter-spacing:.04em;color:var(--ink-soft);opacity:.8}
+/* Bateria do tablet (discreta) */
+#bat{display:inline-flex;align-items:center;gap:5px;margin-left:12px;vertical-align:middle;color:inherit;opacity:.75;font-size:.78rem;font-weight:400;letter-spacing:0}
+#bat[hidden]{display:none!important}
+#bat .bi{position:relative;width:20px;height:10px;border:1.5px solid currentColor;border-radius:3px}
+#bat .bi::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0}
+#bat .bi i{position:absolute;left:1px;top:1px;bottom:1px;width:calc((100% - 2px)*var(--fill,1));background:currentColor;border-radius:1px}
+#bat em{display:none;font-style:normal;font-size:.7rem}
+#bat.carga em{display:inline}
+#bat.baixa{opacity:1;color:#bf3f2d}
+</style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap">
@@ -267,7 +277,7 @@ html.narrow .rot-btn{top:16px;left:70px;width:42px;height:42px}
   <section class="exps" id="exps" hidden></section>
   <div class="bar" id="bar"></div>
   <p class="foot" id="foot"></p>
-  <p class="made">Versão 1.4.3 · Made by GE</p>
+  <p class="made">Versão 1.4.5 · Made by GE<span id="bat" hidden aria-hidden="true"><span class="bi"><i></i></span><b></b><em>⚡</em></span></p>
 </div>
 
 <div class="drinks" id="drinks" role="dialog" aria-modal="true" hidden>
@@ -604,6 +614,16 @@ render();
 if("serviceWorker" in navigator){
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 }
+</script>
+<script>
+/* Bateria do tablet: percentagem discreta (só Chrome/Android) */
+(function(){
+  var el=document.getElementById("bat"); if(!el||!navigator.getBattery) return;
+  navigator.getBattery().then(function(b){
+    function up(){ var n=Math.round(b.level*100); el.style.setProperty("--fill",b.level); el.classList.toggle("baixa",n<=20&&!b.charging); el.classList.toggle("carga",!!b.charging); el.querySelector("b").textContent=n+"%"; el.title="Bateria "+n+"%"; el.hidden=false; }
+    b.addEventListener("levelchange",up); b.addEventListener("chargingchange",up); up();
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
