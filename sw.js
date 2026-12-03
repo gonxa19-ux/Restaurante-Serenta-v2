@@ -1,6 +1,6 @@
 /* Serenata Menu · service worker · Made by GE
    Guarda a página no aparelho para funcionar sem internet. Para publicar uma nova versão, mude VERSAO. */
-const VERSAO = "1.4.1";
+const VERSAO = "1.4.3";
 const CACHE = "serenata-menu-" + VERSAO;
 const FICHEIROS = ["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 
@@ -16,7 +16,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   /* Páginas: tenta a rede (para ter a versão nova); sem internet usa a guardada */
   if(req.mode === "navigate"){
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put("index.html", c)); return r; })
+    e.respondWith(fetch(req, {cache: "reload"}).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put("index.html", c)); return r; })
       .catch(() => caches.match("index.html")));
     return;
   }
